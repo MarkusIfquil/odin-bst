@@ -81,6 +81,7 @@ export class Tree {
             throw new Error("no function given");
         }
         let q = new Queue();
+        q.push(this.root);
         while (!q.empty()) {
             let node = q.pop();
             if (!node) {
@@ -224,7 +225,41 @@ function prettyPrint(node, prefix = "", isLeft = true) {
     prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
 }
 
-let t = new Tree([6, 3, 8, 32, 6, 1, 6, 8, 4, 3, 5, 3, 2, 8, 9, 4, 5, 6]);
-prettyPrint(t.root);
-t.insert(13);
-prettyPrint(t.root);
+function driverScript() {
+    let randomArr = [];
+    for (let i = 0; i < 10; i++) {
+        randomArr.push(Math.floor(Math.random() * 100));
+    }
+    let t = new Tree(randomArr);
+    prettyPrint(t.root);
+
+    console.log("is tree balanced?", t.isBalanced());
+
+    let order = [];
+    const addNodes = (value) => {
+        order.push(value);
+    };
+    t.levelOrderForEach(addNodes);
+    console.log("level order: ", order);
+    order = [];
+    t.preOrderForEach(addNodes);
+    console.log("pre order: ", order);
+    order = [];
+    t.postOrderForEach(addNodes);
+    console.log("post order: ", order);
+    order = [];
+    t.inOrderForEach(addNodes);
+    console.log("in order: ", order);
+
+    t.insert(150);
+    t.insert(125);
+    t.insert(160);
+    t.insert(250);
+    console.log("new tree: ");
+    prettyPrint(t.root);
+    console.log("is unbalanced: ", t.isBalanced());
+    t.rebalance();
+    console.log("after rebalance: ", t.isBalanced());
+    prettyPrint();
+}
+driverScript();
